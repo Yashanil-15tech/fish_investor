@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Malpe Meen — Investor Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0f1a14;
+  --green:#0d3d2e;
+  --green-mid:#1a5c40;
+  --accent:#5fcf80;
+  --cream:#f5f1ea;
+  --paper:#faf8f4;
+  --warm:#ede8df;
+  --border:#ddd8ce;
+  --muted:#7a7568;
+  --white:#fff;
+  --good:#1a6e39;--good-bg:#eaf5ee;
+  --warn:#9a5200;--warn-bg:#fef3e6;
+  --bad:#8b1a1a;--bad-bg:#fdecea;
+  --mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+
+/* ── TOPBAR ── */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:60px;background:rgba(245,241,234,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.tb-logo{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--green);letter-spacing:-.3px}
+.tb-logo span{color:var(--accent)}
+.tb-nav{display:flex;gap:2px}
+.tb-link{font-size:12px;font-weight:500;color:var(--muted);padding:5px 11px;border-radius:6px;text-decoration:none;transition:color .15s,background .15s}
+.tb-link:hover{color:var(--green);background:var(--warm)}
+.tb-cta{background:var(--green);color:var(--accent);font-size:12px;font-weight:600;padding:7px 16px;border-radius:8px;text-decoration:none;margin-left:12px;transition:background .15s}
+.tb-cta:hover{background:var(--green-mid)}
+@media(max-width:700px){.tb-nav{display:none}.topbar{padding:0 20px}}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 48px 80px;position:relative;overflow:hidden;background:var(--green)}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg-circle1{position:absolute;right:-120px;top:-120px;width:500px;height:500px;border-radius:50%;border:1px solid rgba(95,207,128,.12)}
+.hero-bg-circle2{position:absolute;right:60px;top:60px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(95,207,128,.07)}
+.hero-bg-dots{position:absolute;left:0;bottom:0;width:300px;height:300px;background-image:radial-gradient(rgba(95,207,128,.15) 1px,transparent 1px);background-size:24px 24px}
+.hero-inner{max-width:960px;margin:0 auto;width:100%;position:relative}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(95,207,128,.12);border:1px solid rgba(95,207,128,.25);border-radius:50px;padding:5px 14px;font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,88px);color:#e8f5e0;line-height:1.0;letter-spacing:-1px;margin-bottom:24px}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero h1 span{display:block}
+.hero-desc{font-size:17px;color:#a8d5b0;max-width:500px;line-height:1.75;margin-bottom:40px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap;padding:28px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:40px}
+.hs{flex:1;min-width:120px}
+.hs-val{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:#fff;line-height:1}
+.hs-label{font-size:12px;color:#a8d5b0;margin-top:4px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:var(--green);font-size:14px;font-weight:700;padding:13px 28px;border-radius:10px;text-decoration:none;transition:transform .15s,background .15s}
+.btn-primary:hover{transform:translateY(-2px);background:#4dbf6e}
+.btn-ghost{background:rgba(255,255,255,.08);color:#e8f5e0;font-size:14px;font-weight:500;padding:13px 24px;border-radius:10px;text-decoration:none;border:1px solid rgba(255,255,255,.15);transition:background .15s}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+
+/* ── SECTIONS ── */
+.section{padding:80px 48px;max-width:960px;margin:0 auto}
+@media(max-width:700px){.section{padding:60px 20px}.hero{padding:100px 20px 60px}}
+
+.section-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,48px);color:var(--green);line-height:1.1;margin-bottom:12px}
+.section-title em{font-style:italic;color:var(--green-mid)}
+.section-sub{font-size:15px;color:var(--muted);max-width:520px;line-height:1.7;margin-bottom:40px}
+
+.divider{height:1px;background:var(--border);max-width:960px;margin:0 auto}
+
+/* ── PROBLEM / OPPORTUNITY ── */
+.opp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.opp-grid{grid-template-columns:1fr}}
+.opp-card{border-radius:16px;padding:24px 26px;border:1.5px solid var(--border)}
+.opp-card.problem{background:var(--bad-bg);border-color:#f5a8a8}
+.opp-card.solution{background:var(--good-bg);border-color:var(--good)}
+.opp-icon{font-size:28px;margin-bottom:12px}
+.opp-title{font-size:16px;font-weight:700;margin-bottom:10px}
+.opp-card.problem .opp-title{color:var(--bad)}
+.opp-card.solution .opp-title{color:var(--good)}
+.opp-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.opp-list li{font-size:13px;color:var(--muted);padding-left:16px;position:relative;line-height:1.5}
+.opp-list li::before{position:absolute;left:0;font-size:12px}
+.opp-card.problem .opp-list li::before{content:'✗';color:var(--bad)}
+.opp-card.solution .opp-list li::before{content:'✓';color:var(--good)}
+
+/* ── UNIT ECONOMICS ── */
+.ue-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.ue-wrap{grid-template-columns:1fr}}
+.ue-card{background:var(--white);border-radius:16px;border:1.5px solid var(--border);overflow:hidden}
+.ue-card-head{padding:16px 20px;border-bottom:1px solid var(--border);background:var(--paper)}
+.ue-card-head h3{font-size:13px;font-weight:700;color:var(--green);letter-spacing:.3px}
+.ue-table{width:100%;border-collapse:collapse}
+.ue-table td{padding:11px 20px;border-bottom:1px solid #f0ede8;font-size:13px}
+.ue-table tr:last-child td{border-bottom:none;font-weight:700;background:#f9f7f3}
+.ue-table .val{font-family:var(--mono);font-size:13px;text-align:right}
+.ue-table .sub{font-size:11px;color:var(--muted)}
+
+.pricing-strip{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.p-tile{flex:1;min-width:140px;border-radius:14px;padding:18px;border:1.5px solid var(--border);background:var(--white)}
+.p-tile.star{background:var(--green);border-color:var(--green)}
+.p-tile-tag{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.p-tile .price{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;line-height:1;margin-bottom:4px}
+.p-tile .margin{font-size:13px;font-weight:600;margin-bottom:4px}
+.p-tile .note{font-size:11px}
+.p-tile.star .p-tile-tag{color:var(--accent)}
+.p-tile.star .price{color:#fff}
+.p-tile.star .margin{color:var(--accent)}
+.p-tile.star .note{color:#a8d5b0}
+.p-tile.floor .p-tile-tag{color:#bbb}
+.p-tile.floor .price{color:#ccc}
+.p-tile.floor .margin,.p-tile.floor .note{color:#bbb}
+
+/* ── METRICS + THRESHOLDS ── */
+.metric-blocks{display:flex;flex-direction:column;gap:12px}
+.m-block{background:var(--white);border-radius:14px;border:1.5px solid var(--border);overflow:hidden}
+.m-block-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--paper)}
+.m-block-title{font-size:14px;font-weight:700;color:var(--green)}
+.m-block-sub{font-size:12px;color:var(--muted)}
+.m-block-current{font-family:var(--mono);font-size:12px;font-weight:500}
+.m-block-current.g{color:var(--good)}
+.m-block-current.w{color:var(--warn)}
+.thresh-row{display:grid;grid-template-columns:repeat(4,1fr)}
+@media(max-width:600px){.thresh-row{grid-template-columns:1fr 1fr}}
+.t-cell{padding:14px 16px;border-right:1px solid #f0ede8}
+.t-cell:last-child{border-right:none}
+.t-dot{font-size:11px;margin-bottom:3px}
+.t-level{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:5px}
+.t-val{font-family:var(--mono);font-size:13px;font-weight:500;margin-bottom:3px}
+.t-desc{font-size:11px;color:var(--muted);line-height:1.4}
+.t-cell.s{background:#f5fcf7}.t-level.s{color:var(--good)}
+.t-cell.g{background:#fffdf5}.t-level.g{color:#7a6000}
+.t-cell.w{background:#fffaf5}.t-level.w{color:var(--warn)}
+.t-cell.f{background:#fafafa}.t-level.f{color:#aaa}
+
+/* ── EFFECTIVE MARGIN ── */
+.em-box{background:var(--green);border-radius:16px;padding:32px;margin-bottom:20px}
+.em-formula{font-family:var(--mono);font-size:15px;color:#a8d5b0;margin-bottom:24px}
+.em-formula strong{color:var(--accent)}
+.em-scen{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:600px){.em-scen{grid-template-columns:1fr}}
+.es{background:rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.es-label{font-size:11px;color:#a8d5b0;margin-bottom:8px;line-height:1.4}
+.es-val{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;margin-bottom:4px}
+.es-val.g{color:var(--accent)}
+.es-val.w{color:#f5c98a}
+.es-val.b{color:#f5a8a8}
+.es-note{font-size:11px;color:#a8d5b0}
+
+/* ── TRACTION PHASES ── */
+.phase-track{display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;overflow:hidden;border:1.5px solid var(--border)}
+@media(max-width:700px){.phase-track{grid-template-columns:1fr 1fr}}
+.ph{padding:22px 18px;border-right:1px solid var(--border);background:var(--white)}
+.ph:last-child{border-right:none}
+.ph.now{background:var(--green)}
+.ph-num{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:.5px}
+.ph.now .ph-num{color:rgba(255,255,255,.4)}
+.ph-title{font-size:14px;font-weight:700;color:var(--green);margin-bottom:10px}
+.ph.now .ph-title{color:var(--accent)}
+.ph-badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--good-bg);color:var(--good);margin-bottom:10px}
+.ph.now .ph-badge{background:rgba(95,207,128,.15);color:var(--accent)}
+.ph-items{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ph-items li{font-size:12px;color:var(--muted);padding-left:14px;position:relative;line-height:1.4}
+.ph-items li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:11px}
+.ph.now .ph-items li{color:#a8d5b0}
+
+/* ── RISKS ── */
+.risk-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.risk-row{grid-template-columns:1fr}}
+.r-card{border-radius:14px;padding:22px;border:1.5px solid}
+.r-card.h{background:var(--bad-bg);border-color:#f5a8a8}
+.r-card.m{background:var(--warn-bg);border-color:#f5c98a}
+.r-level{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.r-card.h .r-level{color:var(--bad)}
+.r-card.m .r-level{color:var(--warn)}
+.r-title{font-size:15px;font-weight:700;margin-bottom:8px}
+.r-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px}
+.r-fix{font-size:12px;font-weight:600;color:var(--ink);padding-top:10px;border-top:1px solid rgba(0,0,0,.07)}
+
+/* ── PROOF SIGNALS ── */
+.proof-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.proof-grid{grid-template-columns:1fr}}
+.proof-card{background:var(--white);border-radius:14px;border:1.5px solid var(--border);padding:20px}
+.proof-icon{font-size:28px;margin-bottom:12px}
+.proof-title{font-size:14px;font-weight:700;color:var(--green);margin-bottom:6px}
+.proof-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px}
+.proof-target{font-family:var(--mono);font-size:11px;color:var(--green-mid);background:var(--good-bg);padding:6px 10px;border-radius:8px;display:inline-block}
+
+/* ── CTA FOOTER ── */
+.cta-section{background:var(--green);padding:80px 48px;text-align:center}
+.cta-section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,56px);color:#e8f5e0;margin-bottom:16px;line-height:1.1}
+.cta-section h2 em{color:var(--accent);font-style:italic}
+.cta-section p{font-size:15px;color:#a8d5b0;max-width:440px;margin:0 auto 32px;line-height:1.7}
+.cta-section a{display:inline-block;background:var(--accent);color:var(--green);font-size:15px;font-weight:700;padding:15px 36px;border-radius:12px;text-decoration:none;transition:transform .15s}
+.cta-section a:hover{transform:translateY(-2px)}
+
+.footer-bar{background:#07251a;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.35);flex-wrap:wrap;gap:8px}
+.footer-bar a{color:rgba(255,255,255,.4);text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-logo">Malpe <span>Meen</span></div>
+  <div class="tb-nav">
+    <a class="tb-link" href="#problem">Problem</a>
+    <a class="tb-link" href="#economics">Economics</a>
+    <a class="tb-link" href="#metrics">Metrics</a>
+    <a class="tb-link" href="#traction">Traction</a>
+    <a class="tb-link" href="#risks">Risks</a>
+    <a class="tb-link" href="#signals">Proof</a>
+    <a class="tb-cta" href="mailto:hello@malpemeen.in">Get in Touch</a>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-circle1"></div>
+    <div class="hero-bg-circle2"></div>
+    <div class="hero-bg-dots"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>D2C Fish · Coastal Karnataka → Bangalore</div>
+    <h1>
+      <span>Fresh fish.</span>
+      <span>Direct from</span>
+      <span>the <em>boat.</em></span>
+    </h1>
+    <div class="hero-desc">Malpe Meen is building a scalable, low-wastage fish supply chain from Malpe & Mangalore ports to Bangalore doorsteps — with verifiable cold chain traceability and 45% contribution margins.</div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-val">45%</div><div class="hs-label">Contribution margin at market rate</div></div>
+      <div class="hs"><div class="hs-val">₹118</div><div class="hs-label">Margin per kg · target price</div></div>
+      <div class="hs"><div class="hs-val">&lt;36h</div><div class="hs-label">Catch-to-door freshness window</div></div>
+      <div class="hs"><div class="hs-val">97%</div><div class="hs-label">Cold chain integrity</div></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#economics">See the Numbers</a>
+      <a class="btn-ghost" href="#signals">Investor Proof Signals →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROBLEM / OPPORTUNITY ── -->
+<div id="problem" style="background:var(--paper);padding:80px 0">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <div class="section-label">The Opportunity</div>
+    <div class="section-title">A broken supply chain<br>hiding <em>in plain sight</em></div>
+    <div class="section-sub">Fish is India's most consumed non-vegetarian protein. Yet the supply chain between coast and city is opaque, unreliable, and ripe for disruption.</div>
+    <div class="opp-grid">
+      <div class="opp-card problem">
+        <div class="opp-icon">🚫</div>
+        <div class="opp-title">The Problem Today</div>
+        <ul class="opp-list">
+          <li>3–5 middleman layers between boat and customer</li>
+          <li>No cold chain visibility — fish often stored at ambient temps for hours</li>
+          <li>Customers have no idea when or where fish was caught</li>
+          <li>Market stalls charge ₹250–300/kg for fish of unknown freshness</li>
+          <li>Fishermen receive as low as ₹80–100/kg at auction</li>
+          <li>High wastage (20–30%) baked into the current model</li>
+        </ul>
+      </div>
+      <div class="opp-card solution">
+        <div class="opp-icon">✅</div>
+        <div class="opp-title">The Malpe Meen Model</div>
+        <ul class="opp-list">
+          <li>Direct boat-owner relationships — zero auction dependency</li>
+          <li>Pre-order model eliminates speculative procurement and wastage</li>
+          <li>Full cold chain logging from catch to customer door</li>
+          <li>Verified catch timestamp, boat ID, and freshness score per order</li>
+          <li>₹380/kg delivered — premium positioning, still cheaper than wet markets for quality</li>
+          <li>Fishermen paid ₹210/kg vs ₹80–100 at auction</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ── UNIT ECONOMICS ── -->
+<div id="economics" style="background:var(--cream);padding:80px 0">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <div class="section-label">Unit Economics</div>
+    <div class="section-title">The numbers<br>at <em>pilot scale</em></div>
+    <div class="section-sub">Baseline at 40 kg/day. Every lever identified. Transport cost drops as volume grows.</div>
+
+    <div class="ue-wrap" style="margin-bottom:20px">
+      <div class="ue-card">
+        <div class="ue-card-head"><h3>COGS Breakdown · per kg</h3></div>
+        <table class="ue-table">
+          <tr><td>Fish (direct boat owner)</td><td class="val">₹210</td></tr>
+          <tr><td>Ice (harbour slurry)</td><td class="val">₹2</td></tr>
+          <tr><td>Packaging (styrobox)</td><td class="val">₹2.50</td></tr>
+          <tr><td>Transport (shared tempo)</td><td class="val">₹47.50</td></tr>
+          <tr style="background:#f5f9f6"><td><strong>Total COGS (landed)</strong></td><td class="val"><strong>₹262</strong></td></tr>
+        </table>
+      </div>
+      <div class="ue-card">
+        <div class="ue-card-head"><h3>Daily P&L at 40 kg/day</h3></div>
+        <table class="ue-table">
+          <tr><td>Daily COGS</td><td class="val" style="color:var(--bad)">₹10,480</td></tr>
+          <tr><td>Revenue (trust-build ₹320/kg)</td><td class="val">₹12,800</td></tr>
+          <tr><td>Revenue (market rate ₹380/kg)</td><td class="val">₹15,200</td></tr>
+          <tr><td>Daily margin · trust-build</td><td class="val" style="color:var(--warn)">₹2,320</td></tr>
+          <tr style="background:#f5f9f6"><td><strong>Daily margin · market rate</strong></td><td class="val" style="color:var(--good)"><strong>₹4,720</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Transport lever callout -->
+    <div style="background:var(--good-bg);border:1.5px solid var(--good);border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+      <div style="font-size:28px">⚡</div>
+      <div>
+        <div style="font-size:14px;font-weight:700;color:var(--good);margin-bottom:6px">The volume lever: transport cost halves as we scale</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6">At 40 kg/day transport costs ₹47.50/kg. At 80 kg/day on the same shared tempo it drops to ~₹24/kg — adding <span style="font-family:var(--mono);font-weight:600;color:var(--green)">₹23/kg</span> directly to margin. This is the primary scale unlock.</div>
+      </div>
+    </div>
+
+    <!-- Pricing strategy -->
+    <div class="pricing-strip">
+      <div class="p-tile floor">
+        <div class="p-tile-tag">Breakeven Floor</div>
+        <div class="price">₹262<span style="font-size:18px">/kg</span></div>
+        <div class="margin">₹0 margin</div>
+        <div class="note">Never sell here. Reference only.</div>
+      </div>
+      <div class="p-tile" style="border-color:var(--warn-border);background:var(--warn-bg)">
+        <div class="p-tile-tag" style="color:var(--warn)">Trust Build</div>
+        <div class="price" style="color:var(--warn)">₹320<span style="font-size:18px">/kg</span></div>
+        <div class="margin" style="color:var(--warn)">₹58/kg · 22% margin</div>
+        <div class="note" style="color:var(--muted)">Customer acquisition. Daily rev: ₹12,800</div>
+      </div>
+      <div class="p-tile star">
+        <div class="p-tile-tag">Market Rate · Target</div>
+        <div class="price">₹380<span style="font-size:18px">/kg</span></div>
+        <div class="margin">₹118/kg · 45% margin</div>
+        <div class="note">Steady state. Daily rev: ₹15,200</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ── METRICS + THRESHOLDS ── -->
+<div id="metrics" style="background:var(--paper);padding:80px 0">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <div class="section-label">Metrics System</div>
+    <div class="section-title">Five metrics that fully<br>describe <em>pilot health</em></div>
+    <div class="section-sub">Each metric has four defined levels. We track these weekly and report against them transparently.</div>
+
+    <!-- Effective margin formula -->
+    <div class="em-box" style="margin-bottom:28px">
+      <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#a8d5b0;margin-bottom:8px;font-weight:600">The Core Formula</div>
+      <div class="em-formula">Effective Margin = <strong>Margin/kg</strong> × (1 − <strong>Wastage %</strong>)</div>
+      <div class="em-scen">
+        <div class="es">
+          <div class="es-label">Best case<br>5% wastage · ₹118 margin</div>
+          <div class="es-val g">₹112/kg</div>
+          <div class="es-note">Exceptional. Scale immediately.</div>
+        </div>
+        <div class="es">
+          <div class="es-label">Base case<br>10% wastage · ₹58 margin</div>
+          <div class="es-val w">₹52/kg</div>
+          <div class="es-note">Solid. Optimise then grow.</div>
+        </div>
+        <div class="es">
+          <div class="es-label">Stress case<br>20% wastage · ₹58 margin</div>
+          <div class="es-val b">₹46/kg</div>
+          <div class="es-note">Tight. Pre-order model critical.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metric-blocks">
+
+      <div class="m-block">
+        <div class="m-block-head">
+          <div><div class="m-block-title">💰 Contribution Margin (₹/kg)</div><div class="m-block-sub">Selling price minus total cost. Primary profitability metric.</div></div>
+          <div class="m-block-current g">Current: ₹118 at market rate → STRONG</div>
+        </div>
+        <div class="thresh-row">
+          <div class="t-cell s"><div class="t-dot">🟢</div><div class="t-level s">STRONG</div><div class="t-val">≥ ₹80/kg</div><div class="t-desc">Highly profitable, scalable now</div></div>
+          <div class="t-cell g"><div class="t-dot">🟡</div><div class="t-level g">GOOD</div><div class="t-val">₹50–80</div><div class="t-desc">Works, optimise then scale</div></div>
+          <div class="t-cell w"><div class="t-dot">🔴</div><div class="t-level w">WEAK</div><div class="t-val">₹20–50</div><div class="t-desc">Risky, needs improvement</div></div>
+          <div class="t-cell f"><div class="t-dot">❌</div><div class="t-level f">FAIL</div><div class="t-val">&lt; ₹20</div><div class="t-desc">Not viable</div></div>
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-head">
+          <div><div class="m-block-title">🧊 Wastage (%)</div><div class="m-block-sub">Unsold ÷ procured. Pre-order model is the primary hedge.</div></div>
+          <div class="m-block-current g">Target: &lt; 8%</div>
+        </div>
+        <div class="thresh-row">
+          <div class="t-cell s"><div class="t-dot">🟢</div><div class="t-level s">STRONG</div><div class="t-val">&lt; 8%</div><div class="t-desc">Minimal margin erosion</div></div>
+          <div class="t-cell g"><div class="t-dot">🟡</div><div class="t-level g">GOOD</div><div class="t-val">8–12%</div><div class="t-desc">Manageable with pre-orders</div></div>
+          <div class="t-cell w"><div class="t-dot">🔴</div><div class="t-level w">WEAK</div><div class="t-val">12–20%</div><div class="t-desc">Eats profits fast</div></div>
+          <div class="t-cell f"><div class="t-dot">❌</div><div class="t-level f">FAIL</div><div class="t-val">&gt; 20%</div><div class="t-desc">Model breaks</div></div>
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-head">
+          <div><div class="m-block-title">🔁 Repeat Rate (%)</div><div class="m-block-sub">Customers who reorder. Fish is high-frequency — below 40% is a red flag.</div></div>
+          <div class="m-block-current g">Target: ≥ 60% by week 6</div>
+        </div>
+        <div class="thresh-row">
+          <div class="t-cell s"><div class="t-dot">🟢</div><div class="t-level s">STRONG</div><div class="t-val">≥ 60%</div><div class="t-desc">Strong PMF, build supply</div></div>
+          <div class="t-cell g"><div class="t-dot">🟡</div><div class="t-level g">GOOD</div><div class="t-val">40–60%</div><div class="t-desc">Sustainable, push retention</div></div>
+          <div class="t-cell w"><div class="t-dot">🔴</div><div class="t-level w">WEAK</div><div class="t-val">25–40%</div><div class="t-desc">Weak retention, fix first</div></div>
+          <div class="t-cell f"><div class="t-dot">❌</div><div class="t-level f">FAIL</div><div class="t-val">&lt; 25%</div><div class="t-desc">No real demand signal</div></div>
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-head">
+          <div><div class="m-block-title">📦 Daily Volume (kg/day)</div><div class="m-block-sub">Below 40 kg the transport cost per kg rises sharply and kills margins.</div></div>
+          <div class="m-block-current w">Current: 40 kg/day pilot</div>
+        </div>
+        <div class="thresh-row">
+          <div class="t-cell s"><div class="t-dot">🟢</div><div class="t-level s">STRONG</div><div class="t-val">≥ 60 kg/day</div><div class="t-desc">Density, cost drops fast</div></div>
+          <div class="t-cell g"><div class="t-dot">🟡</div><div class="t-level g">GOOD</div><div class="t-val">40–60 kg</div><div class="t-desc">Viable pilot, grow steadily</div></div>
+          <div class="t-cell w"><div class="t-dot">🔴</div><div class="t-level w">WEAK</div><div class="t-val">20–40 kg</div><div class="t-desc">Inefficient logistics</div></div>
+          <div class="t-cell f"><div class="t-dot">❌</div><div class="t-level f">FAIL</div><div class="t-val">&lt; 20 kg</div><div class="t-desc">Not working</div></div>
+        </div>
+      </div>
+
+      <div class="m-block">
+        <div class="m-block-head">
+          <div><div class="m-block-title">🚚 Effective Margin (₹/kg) — the real investor KPI</div><div class="m-block-sub">Margin × (1 – wastage). What you actually keep after real-world losses.</div></div>
+          <div class="m-block-current g">Target: ≥ ₹60/kg</div>
+        </div>
+        <div class="thresh-row">
+          <div class="t-cell s"><div class="t-dot">🟢</div><div class="t-level s">STRONG</div><div class="t-val">≥ ₹60/kg</div><div class="t-desc">Scalable, raise capital</div></div>
+          <div class="t-cell g"><div class="t-dot">🟡</div><div class="t-level g">GOOD</div><div class="t-val">₹40–60</div><div class="t-desc">Works, continue pilot</div></div>
+          <div class="t-cell w"><div class="t-dot">🔴</div><div class="t-level w">WEAK</div><div class="t-val">₹20–40</div><div class="t-desc">Too tight, fix wastage</div></div>
+          <div class="t-cell f"><div class="t-dot">❌</div><div class="t-level f">FAIL</div><div class="t-val">&lt; ₹20</div><div class="t-desc">Not viable</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ── TRACTION ── -->
+<div id="traction" style="background:var(--cream);padding:80px 0">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <div class="section-label">Go-To-Market</div>
+    <div class="section-title">Demand first.<br><em>Then density.</em></div>
+    <div class="section-sub">Four phases designed to minimise capital at risk while proving each unit economics assumption before scaling.</div>
+    <div class="phase-track">
+      <div class="ph now">
+        <div class="ph-num">PHASE 01 · ACTIVE</div>
+        <div class="ph-title">Demand-First</div>
+        <div class="ph-badge">Now</div>
+        <ul class="ph-items">
+          <li>Pre-orders via WhatsApp only</li>
+          <li>Zero blind procurement</li>
+          <li>Measure repeat rate from day 1</li>
+          <li>Target: 15–20 households</li>
+        </ul>
+      </div>
+      <div class="ph">
+        <div class="ph-num">PHASE 02</div>
+        <div class="ph-title">Controlled Supply</div>
+        <div class="ph-badge">Next</div>
+        <ul class="ph-items">
+          <li>Procure committed demand only</li>
+          <li>5–10% buffer max</li>
+          <li>Wastage target: &lt;8%</li>
+          <li>Target: 40 kg/day</li>
+        </ul>
+      </div>
+      <div class="ph">
+        <div class="ph-num">PHASE 03</div>
+        <div class="ph-title">Density Building</div>
+        <div class="ph-badge" style="background:#f0f0f0;color:#888">Planned</div>
+        <ul class="ph-items">
+          <li>Focus on 1–2 micro-areas</li>
+          <li>Increase kg per cluster</li>
+          <li>Reduce transport cost/kg</li>
+          <li>Target: 60–80 kg/day</li>
+        </ul>
+      </div>
+      <div class="ph">
+        <div class="ph-num">PHASE 04</div>
+        <div class="ph-title">Retention Loop</div>
+        <div class="ph-badge" style="background:#f0f0f0;color:#888">Scale</div>
+        <ul class="ph-items">
+          <li>Push 2–3×/week cadence</li>
+          <li>Subscription model</li>
+          <li>Build habit-based demand</li>
+          <li>Target: ≥60% repeat rate</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ── RISKS ── -->
+<div id="risks" style="background:var(--paper);padding:80px 0">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <div class="section-label">Risk Register</div>
+    <div class="section-title">Three variables that<br>can <em>break the model</em></div>
+    <div class="section-sub">We've identified them. Here's what we're doing about each one.</div>
+    <div class="risk-row">
+      <div class="r-card h">
+        <div class="r-level">🔴 High · Primary lever</div>
+        <div class="r-title">Transport Cost (₹47.5/kg)</div>
+        <div class="r-desc">At 40 kg/day this is 18% of COGS. Below 20 kg/day the model breaks. Every drop in volume makes this worse — it's the most sensitive variable in the model.</div>
+        <div class="r-fix">→ Mitigation: Volume density. Group deliveries by micro-cluster. At 80 kg/day it halves to ~₹24/kg.</div>
+      </div>
+      <div class="r-card m">
+        <div class="r-level">🟡 Medium · Model risk</div>
+        <div class="r-title">Wastage</div>
+        <div class="r-desc">At ₹58 margin, every 10% wastage wipes ~₹6/kg of effective margin. At 20% wastage the model barely survives. This risk is highest in the first few weeks before demand stabilises.</div>
+        <div class="r-fix">→ Mitigation: Demand-first procurement. Never buy more than committed orders + 8% buffer.</div>
+      </div>
+      <div class="r-card m">
+        <div class="r-level">🟡 Medium · External</div>
+        <div class="r-title">Price Volatility</div>
+        <div class="r-desc">Auction prices spike seasonally (₹300/kg days vs ₹180/kg off-season). Buying at peak rates while selling at a fixed price compresses margin to danger territory.</div>
+        <div class="r-fix">→ Mitigation: Direct boat-owner relationships with agreed rates. Avoid auction floors entirely.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ── PROOF SIGNALS ── -->
+<div id="signals" style="background:var(--cream);padding:80px 0">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <div class="section-label">Investor Proof Signals</div>
+    <div class="section-title">What we're tracking<br>to prove <em>market readiness</em></div>
+    <div class="section-sub">Six concrete milestones. Each one de-risks a specific assumption in the model.</div>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-icon">📦</div>
+        <div class="proof-title">Demand Proof</div>
+        <div class="proof-desc">Pre-orders before each procurement run. Zero speculative buying means &lt;5% wastage in early pilots — demonstrating real, committed demand rather than hoped-for demand.</div>
+        <div class="proof-target">Target: 30 households · 40 kg/day committed</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-icon">🔁</div>
+        <div class="proof-title">Retention Signal</div>
+        <div class="proof-desc">Repeat rate is the single strongest proxy for PMF in perishables D2C. Customers who reorder 3 times become habitual buyers — this is the stickiest metric.</div>
+        <div class="proof-target">Target: ≥60% weekly repeat rate by week 6</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-icon">🧊</div>
+        <div class="proof-title">Cold Chain Integrity</div>
+        <div class="proof-desc">97% cold chain score demonstrates operationally that premium freshness can be maintained end-to-end on a 360 km route — a moat vs. local market fish.</div>
+        <div class="proof-target">Target: ≥95% integrity · &lt;36 hrs catch-to-door</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-icon">💰</div>
+        <div class="proof-title">Effective Margin Track</div>
+        <div class="proof-desc">≥₹60/kg effective margin over 30 consecutive operating days is the financial proof point. It shows unit economics survive real-world ops — not just spreadsheet projections.</div>
+        <div class="proof-target">Target: ≥₹60/kg effective over 30 days</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-icon">🚚</div>
+        <div class="proof-title">Logistics Cost Curve</div>
+        <div class="proof-desc">As volume grows 40 → 80 kg/day, transport cost/kg should fall from ₹47.5 to ≤₹25. Demonstrating this curve is proof of scale economics — the core investment thesis.</div>
+        <div class="proof-target">Target: ≤₹25/kg transport at 80 kg/day</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-icon">⛵</div>
+        <div class="proof-title">Supply Chain Traceability</div>
+        <div class="proof-desc">Boat-level logs, landing timestamps, and cold chain records create verifiable provenance — a premium signal that justifies ₹380/kg vs ₹250 wet market, and builds consumer trust at scale.</div>
+        <div class="proof-target">Target: 100% orders with full boat-to-door trace</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CTA ── -->
+<div class="cta-section">
+  <h2>We're building something<br><em>real.</em></h2>
+  <p>If you're interested in the coastal D2C opportunity, the freshness supply chain, or backing this pilot — let's talk.</p>
+  <a href="mailto:hello@malpemeen.in">Get in Touch →</a>
+</div>
+
+<div class="footer-bar">
+  <span>© 2025 Malpe Meen · Coastal Karnataka</span>
+  <span>Built on direct boat relationships, pre-order demand, and verifiable cold chain.</span>
+</div>
+
+</body>
+</html>
